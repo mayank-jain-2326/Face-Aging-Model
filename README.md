@@ -1,7 +1,7 @@
 # Face Aging Model — CAAE on UTKFace
 
 Season of Code 2026 · Web and Coding Club, IIT Bombay
-Mentee: Mayank Jain (24B0421) · Mentors: Ashvary Verma & Mansi Mehta
+Mentee: Mayank Jain (24B0421) · Mentors: Ashwary Verma & Manvi Mehta
 
 A PyTorch implementation of a **Conditional Adversarial Autoencoder (CAAE)** that takes a
 face photo and re-renders it to look like a different age group, while trying to keep the
@@ -9,23 +9,6 @@ person's identity recognizable. Based on the architecture from
 [Zhang, Song & Qi, CVPR 2017](https://github.com/ZZUTK/Face-Aging-CAAE), trained on
 [UTKFace](https://susanqq.github.io/UTKFace/).
 
-## How it works
-
-```
-                ┌───────────┐        z (latent code)        ┌─────────────┐
- input face ───▶│  Encoder  │──────────────────────────────▶│  Generator  │───▶ aged face
-                └───────────┘                                 │ (+ age,     │
-                      │                                       │  gender)    │
-                      ▼                                       └─────────────┘
-              ┌───────────────┐                                     │
-              │ Discriminator │  forces z to match a uniform prior  │
-              │      (Z)      │                                     ▼
-              └───────────────┘                          ┌─────────────────────┐
-                                                           │ Discriminator (Img) │
-                                                           │ real vs. generated,  │
-                                                           │ conditioned on age   │
-                                                           └─────────────────────┘
-```
 
 1. **Encoder** compresses a 128×128 face into a 50-dim latent vector `z` — this is meant to
    capture identity/appearance, independent of age.
@@ -69,16 +52,6 @@ python -m venv venv && source venv/bin/activate   # optional but recommended
 pip install -r requirements.txt
 ```
 
-## 1. Get the dataset
-
-Download **UTKFace** (aligned & cropped version is easiest) from
-https://susanqq.github.io/UTKFace/ or the Kaggle mirror
-https://www.kaggle.com/datasets/jangedoo/utkface-new, then unzip so you have:
-
-```
-data/UTKFace/<lots of jpgs named like 25_0_0_20170116174525125.jpg>
-```
-
 ## 2. Train (use Google Colab for free GPU)
 
 ```bash
@@ -101,8 +74,6 @@ A ready-to-upload Colab notebook is in `notebooks/train_colab.ipynb`.
 python inference.py --checkpoint ../checkpoints/caae_latest.pt --image path/to/photo.jpg
 ```
 
-This saves a strip showing the same face re-rendered across all age groups.
-
 ## 4. Run the demo app locally
 
 ```bash
@@ -110,28 +81,4 @@ cd src
 streamlit run app.py
 ```
 
-## Deployment (for your submission)
-
-**Streamlit Community Cloud (recommended, free):**
-1. Push this repo to GitHub. If checkpoints are large (>100MB), don't commit them — instead
-   upload the trained `.pt` file to a GitHub Release or Hugging Face Hub and download it at
-   app startup (see comment in `app.py`).
-2. Go to https://share.streamlit.io → "New app" → select your repo/branch → main file path
-   `src/app.py` → Deploy.
-3. You'll get a public URL like `https://<your-app>.streamlit.app` — put this in your
-   end-term report and demo it in your video.
-
-**Alternative: Hugging Face Spaces** (also free, handles larger model files better) —
-create a Space with the Streamlit SDK, push this repo to it.
-
-## Results
-
-See `assets/samples/` for reconstruction quality over training, and the end-term report for
-qualitative example outputs and a discussion of identity-preservation quality across age
-groups.
-
-## Acknowledgements
-
-- Architecture inspired by [ZZUTK/Face-Aging-CAAE](https://github.com/ZZUTK/Face-Aging-CAAE)
-- Dataset: [UTKFace](https://susanqq.github.io/UTKFace/)
-- Mentors: Ashvary Verma, Mansi Mehta — Web and Coding Club, IIT Bombay
+Trained checkpoint available in this Drive folder: https://drive.google.com/drive/folders/190EI-IFFsG0pgYxuksu4TAeZRxcNX_ct?usp=sharing
